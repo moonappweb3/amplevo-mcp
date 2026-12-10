@@ -1,0 +1,11 @@
+{
+  "name": "amplevo",
+  "version": "1.0.0",
+  "description": "AI search visibility: find the pages ChatGPT, Perplexity, Gemini and Claude cite for a buyer question, get your brand mentioned on them, and track how often AI recommends you.",
+  "mcpServers": {
+    "amplevo": {
+      "httpUrl": "https://app.amplevo.com/api/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.amplevo/mcp",
+  "title": "Amplevo",
+  "description": "Get recommended by ChatGPT, Perplexity, Gemini and Claude: find cited pages, book, track.",
+  "version": "1.0.0",
+  "websiteUrl": "https://amplevo.com/developers/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.amplevo.com/api/mcp"
+    }
+  ]
+}
