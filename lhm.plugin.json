@@ -1,0 +1,480 @@
+{
+  "author": "Amplevo",
+  "authorUrl": "https://amplevo.com",
+  "cloudEndpoint": "https://app.amplevo.com/api/mcp",
+  "description": "AI search visibility: find the pages ChatGPT, Perplexity, Gemini and Claude cite for a buyer question, get your brand mentioned on them, and track how often AI recommends you. Hosted, sign in with OAuth.",
+  "homepage": "https://amplevo.com/developers/mcp",
+  "icon": "https://raw.githubusercontent.com/moonappweb3/amplevo-mcp/main/assets/logo.png",
+  "identifier": "moonappweb3-amplevo-mcp",
+  "name": "Amplevo",
+  "prompts": [],
+  "resources": [],
+  "tags": [
+    "marketing",
+    "seo",
+    "geo",
+    "ai-visibility",
+    "brand-monitoring"
+  ],
+  "tools": [
+    {
+      "name": "list_workspaces",
+      "title": "List workspaces",
+      "description": "Brands or clients this connection can use. The first one is the default.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "List workspaces",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "search_pages",
+      "title": "Search cited pages",
+      "description": "Pages AI engines cite that you can book, with their listings (type, publisher price in cents, turnaround). Filter by text, engine, type, max price.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "q": {
+            "description": "Words to match in the page title, site, niche or the questions it's cited for.",
+            "type": "string"
+          },
+          "workspace_id": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "string",
+            "enum": [
+              "chatgpt",
+              "perplexity",
+              "gemini",
+              "claude"
+            ]
+          },
+          "min_engines": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "placement_type": {
+            "type": "string",
+            "enum": [
+              "inclusion",
+              "listicle",
+              "sponsored",
+              "creator",
+              "review"
+            ]
+          },
+          "max_price": {
+            "description": "Publisher price ceiling in USD cents.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "brand_present": {
+            "description": "false = only pages that don't name the workspace's brand yet.",
+            "type": "boolean"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "cursor": {
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Search cited pages",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_listing",
+      "title": "Get a listing",
+      "description": "One bookable placement: type, publisher price, turnaround, publisher rules.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "listing_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "listing_id"
+        ]
+      },
+      "annotations": {
+        "title": "Get a listing",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_orders",
+      "title": "List orders",
+      "description": "Orders, newest first. Filter by workspace or status.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "cursor": {
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "List orders",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_order",
+      "title": "Get an order",
+      "description": "Status, live URL, checks, deadlines and timeline of one order.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      },
+      "annotations": {
+        "title": "Get an order",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_questions",
+      "title": "List tracked questions",
+      "description": "Questions re-run weekly on ChatGPT, Perplexity, Gemini and Claude, with the latest result per engine.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "List tracked questions",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_visibility",
+      "title": "Get visibility report",
+      "description": "How often AI names or cites the brand: overall, per engine and per week (rates 0–1).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "string",
+            "enum": [
+              "chatgpt",
+              "perplexity",
+              "gemini",
+              "claude"
+            ]
+          },
+          "question_id": {
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get visibility report",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_balance",
+      "title": "Get balance and limits",
+      "description": "Available and reserved funds, tracking cost, and this connection's limits (max per order, monthly cap, approval above).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Get balance and limits",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "quote",
+      "title": "Quote a placement",
+      "description": "Lock a price for a listing with a brief. Valid 15 minutes, single use. Returns total (price + fee) and requires_approval. Spends nothing.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "listing_id": {
+            "type": "string"
+          },
+          "workspace_id": {
+            "type": "string"
+          },
+          "brief": {
+            "type": "object",
+            "properties": {
+              "target_url": {
+                "type": "string",
+                "description": "Page on your site the placement links to."
+              },
+              "product_name": {
+                "type": "string"
+              },
+              "sentence": {
+                "description": "One sentence about the brand (added to an article).",
+                "type": "string"
+              },
+              "talking_points": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "topic": {
+                "type": "string"
+              },
+              "key_points": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "target_url"
+            ]
+          },
+          "question_ids": {
+            "description": "Tracked questions this placement targets (tracked free while it runs).",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "listing_id",
+          "brief"
+        ]
+      },
+      "annotations": {
+        "title": "Quote a placement",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "book",
+      "title": "Book a quote",
+      "description": "Book a quote. Money is reserved from the balance until the placement is verified. Status pending_approval means a person must approve it in the dashboard.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 255,
+            "description": "Unique per booking. The same key returns the same booking (safe retry)."
+          }
+        },
+        "required": [
+          "quote_id",
+          "idempotency_key"
+        ]
+      },
+      "annotations": {
+        "title": "Book a quote",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "cancel_order",
+      "title": "Cancel an order",
+      "description": "Cancel before the publisher accepts. Reserved money goes back to the balance.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      },
+      "annotations": {
+        "title": "Cancel an order",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "track_question",
+      "title": "Track a question",
+      "description": "Add a question to weekly tracking. The first 5 per organisation are free, then $0.50 a month each from the balance (counts toward this connection's monthly cap).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "workspace_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "annotations": {
+        "title": "Track a question",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "untrack_question",
+      "title": "Stop tracking a question",
+      "description": "Delete a tracked question and its history. Questions linked to a running placement stay.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "question_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "question_id"
+        ]
+      },
+      "annotations": {
+        "title": "Stop tracking a question",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ],
+  "version": "1.0.1"
+}
